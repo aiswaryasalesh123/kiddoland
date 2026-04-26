@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trophy Room - KiddoLand</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <div class="score-badge">
+        <i data-lucide="star" class="star-icon"></i>
+        <span id="global-score">0</span> Stars
+    </div>
+
+    <nav class="container" style="padding-bottom: 0;">
+        <a href="index.html" class="btn btn-accent" style="font-size: 1rem; padding: 0.5rem 1.5rem;">
+            <i data-lucide="arrow-left" style="vertical-align: middle; width: 18px;"></i> Back Home
+        </a>
+    </nav>
+
+    <header style="text-align: center; padding: 2rem 0;">
+        <h1 style="font-size: 3rem;">Trophy Room 🏆</h1>
+        <p>Unlock all the badges by playing games!</p>
+    </header>
+
+    <main class="container">
+        <div class="card" style="margin-bottom: 3rem;">
+            <h2 style="margin-bottom: 1rem;">Total Stars Earned</h2>
+            <div id="big-score" style="font-size: 5rem; color: var(--accent); font-family: 'Fredoka';">0</div>
+        </div>
+
+        <div class="prize-grid">
+            <div class="prize-item" id="prize-1">
+                <div style="font-size: 5rem;">🥉</div>
+                <h3>Starter Badge</h3>
+                <p>Earn 10 Stars</p>
+            </div>
+            <div class="prize-item" id="prize-2">
+                <div style="font-size: 5rem;">🥈</div>
+                <h3>Explorer Badge</h3>
+                <p>Earn 50 Stars</p>
+            </div>
+            <div class="prize-item" id="prize-3">
+                <div style="font-size: 5rem;">🥇</div>
+                <h3>Hero Badge</h3>
+                <p>Earn 100 Stars</p>
+            </div>
+            <div class="prize-item" id="prize-4">
+                <div style="font-size: 5rem;">👑</div>
+                <h3>King of KiddoLand</h3>
+                <p>Earn 500 Stars</p>
+            </div>
+            <div class="prize-item" id="prize-5">
+                <div style="font-size: 5rem;">🌈</div>
+                <h3>Magic Rainbow</h3>
+                <p>Earn 1000 Stars</p>
+            </div>
+            <div class="prize-item" id="prize-6">
+                <div style="font-size: 5rem;">🚀</div>
+                <h3>Space Explorer</h3>
+                <p>Earn 2000 Stars</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 4rem;">
+            <button onclick="resetData()" class="btn btn-primary" style="font-size: 1rem; background-color: #ccc;">Reset My Journey</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+
+        function updatePrizes() {
+            const score = parseInt(localStorage.getItem('kiddoland_score') || 0);
+            document.getElementById('global-score').innerText = score;
+            document.getElementById('big-score').innerText = score;
+
+            const thresholds = [10, 50, 100, 500, 1000, 2000];
+            thresholds.forEach((t, i) => {
+                if (score >= t) {
+                    document.getElementById(`prize-${i+1}`).classList.add('unlocked');
+                }
+            });
+        }
+
+        function resetData() {
+            if(confirm("Are you sure you want to start over? Your stars will go back to zero!")) {
+                localStorage.setItem('kiddoland_score', 0);
+                location.reload();
+            }
+        }
+
+        updatePrizes();
+    </script>
+</body>
+</html>

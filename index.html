@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KiddoLand - Fun Learning Adventure!</title>
+    <meta name="description" content="A magical place for children to learn English alphabets and addition with fun games and prizes.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <div class="score-badge">
+        <i data-lucide="star" class="star-icon"></i>
+        <span id="global-score">0</span> Stars
+    </div>
+
+    <header class="hero">
+        <div class="container">
+            <h1 class="float" style="font-size: 4rem; margin-bottom: 1rem;">Welcome to KiddoLand! 🌈</h1>
+            <p style="font-size: 1.5rem; color: #555;">Are you ready for a magical learning adventure?</p>
+            <div style="margin-top: 2rem;">
+                <a href="#games" class="btn btn-secondary bounce-hover">Let's Play!</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" id="games">
+        <h2 style="text-align: center; margin-bottom: 3rem; font-size: 2.5rem;">Choose Your Quest</h2>
+        
+        <div class="grid">
+            <!-- Alphabet Game -->
+            <div class="card">
+                <div class="icon" style="color: var(--primary);"><i data-lucide="spell-check" size="64"></i></div>
+                <h3>Alphabet Adventure</h3>
+                <p>Learn all the letters from A to Z with funny sounds!</p>
+                <a href="alphabet.html" class="btn btn-primary" style="margin-top: 1.5rem;">Start Learning</a>
+            </div>
+
+            <!-- Math Game -->
+            <div class="card">
+                <div class="icon" style="color: var(--secondary);"><i data-lucide="plus-circle" size="64"></i></div>
+                <h3>Addition Quest</h3>
+                <p>Count apples and stars to become a Math Wizard!</p>
+                <a href="math.html" class="btn btn-secondary" style="margin-top: 1.5rem;">Practice Math</a>
+            </div>
+
+            <!-- Prize Room -->
+            <div class="card">
+                <div class="icon" style="color: var(--accent);"><i data-lucide="trophy" size="64"></i></div>
+                <h3>Trophy Room</h3>
+                <p>See all the cool badges and prizes you've won!</p>
+                <a href="quiz.html" class="btn btn-accent" style="margin-top: 1.5rem;">My Prizes</a>
+            </div>
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 4rem 0; color: #888;">
+        <p>Made with ❤️ for little explorers</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Load score from localStorage
+        const score = localStorage.getItem('kiddoland_score') || 0;
+        document.getElementById('global-score').innerText = score;
+    </script>
+</body>
+</html>
